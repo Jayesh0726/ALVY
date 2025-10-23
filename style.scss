@@ -1,0 +1,917 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@mixin font-face($fontName, $path, $fileName, $formate: "woff2") {
+  @font-face {
+    font-family: $fontName;
+    src: url(#{$path}#{$fileName}.#{$formate}) format($formate);
+  }
+}
+
+@include font-face("font1", "./public/Fonts/", "Font1");
+@include font-face("font2", "./public/Fonts/", "Font2");
+@include font-face("font3", "./public/Fonts/", "Font3");
+@include font-face("font4", "./public/Fonts/", "Font4");
+
+body {
+  font-family: "font4";
+  background: #121212;
+  padding: 0.8rem;
+  color: #f3f1ec;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+}
+@mixin alignments(
+  $display,
+  $just-con,
+  $align-item,
+  $flex-direction: "row",
+  $pad-y: 0px,
+  $pad-x: 0px
+) {
+  display: $display;
+  flex-direction: $flex-direction;
+  justify-content: $just-con;
+  align-items: $align-item;
+  padding: $pad-y $pad-x;
+}
+nav {
+  width: 100%;
+  @include alignments(flex, space-between, center);
+
+  .logo {
+    font-size: 1.2rem;
+    font-family: "font2";
+    color: #b3b2ae;
+    letter-spacing: 1px;
+    font-weight: 300;
+    padding: 0.5rem 1rem;
+    line-height: 1rem;
+    opacity: 0.9;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+    gap: 0.3rem;
+    .list{
+      display: none;
+    }
+    .GIT {
+      width: 9.7rem;
+      color: #121212;
+      background: #cebd63;
+      letter-spacing: 1px;
+      font-size: 14px;
+      border-radius: 5px;
+      @include alignments(flex, center, center, row, 13px, 0.8rem);
+    }
+    .hamburger {
+      width: 3.1rem;
+      background-color: #1e1e1e;
+      border-radius: 5px;
+      @include alignments(flex, center, center, column, 0.5rem, 0.2rem);
+      gap: 6px;
+
+      div {
+        height: 1px;
+        background-color: #f3f1ec;
+        width: 1.4rem;
+      }
+    }
+  }
+}
+
+@mixin img-structure($opacity: 1) {
+  width: 100%;
+  object-fit: cover;
+  opacity: $opacity;
+  border-radius: 0.8rem;
+}
+
+.hero {
+  width: 100%;
+  @include alignments(flex, center, center, column);
+  margin-top: 0.8rem;
+  gap: 0.8rem;
+
+  .hero-img {
+    @include img-structure(0.6);
+  }
+  .hero-content {
+    width: 100%;
+    background-color: #1e1e1e;
+    @include alignments(flex, space-between, center, column, 2rem, 2rem);
+    border-radius: 0.8rem;
+
+    .hero-title {
+      width: 100%;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: "font4";
+      color: #b3b2ae;
+      padding-bottom: 3rem;
+    }
+
+    .hero-subcontent {
+      .hero-headline {
+        font-size: 2.5rem;
+        font-family: "font3";
+        color: #f4f2ed;
+        text-transform: uppercase;
+        line-height: 2.8rem;
+      }
+      .hero-context {
+        font-size: 15px;
+        font-family: "font2";
+        font-weight: 100;
+        opacity: 0.9;
+        color: #b8b7b4;
+        padding-top: 12px;
+        line-height: 1.5rem;
+        word-spacing: 0.2rem;
+      }
+
+      .hero-story-link {
+        width: 100%;
+        @include alignments(flex, start, center, row, 0.1rem);
+        gap: 0.5rem;
+        margin-top: 2rem;
+
+        .arrow {
+          font-size: 1.1rem;
+          color: #b3b2ae;
+          background-color: #292929;
+          font-weight: 300;
+          font-family: "font2";
+          @include alignments(flex, center, center);
+          width: 40px;
+          height: 40px;
+          text-align: center;
+          border-radius: 50%;
+          border: 0.5px solid #3a3a3a;
+        }
+        p {
+          font-size: 15px;
+          padding-left: 5px;
+          font-family: "font4";
+          color: #b3b2ae;
+          letter-spacing: 1px;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+.social {
+  width: 100%;
+  @include alignments(flex, center, center, column, 2rem, 1rem);
+  gap: 2rem;
+
+  .social-sub {
+    @include alignments(flex, center, center, row);
+    gap: 0.5rem;
+    .sub-parts {
+      width: 10rem;
+      @include alignments(flex, center, center, column);
+      gap: 0.5rem;
+      .keys {
+        font-size: 14px;
+        padding-left: 5px;
+        font-weight: 100;
+        opacity: 0.5;
+        font-family: "font2";
+        color: #f4f2ed;
+        letter-spacing: 1px;
+        font-weight: bold;
+      }
+      .values {
+        font-size: 2.5rem;
+        font-family: "font3";
+        color: #f4f2ed;
+        text-transform: uppercase;
+        line-height: 2.8rem;
+      }
+    }
+  }
+}
+
+.ph-ve {
+  @include alignments(flex, center, center, column);
+  gap: 0.8rem;
+  .sub-parts {
+    @include alignments(flex, center, center, column);
+    gap: 0.8rem;
+    .hero-img {
+      @include img-structure(0.6);
+    }
+    .context {
+      width: 100%;
+      background-color: #1e1e1e;
+      @include alignments(flex, space-between, start, column, 2rem, 2rem);
+      border-radius: 0.8rem;
+      .title {
+        width: 100%;
+        font-size: 14px;
+        font-weight: bold;
+        font-family: "font4";
+        color: #b3b2ae;
+        text-transform: uppercase;
+        padding-bottom: 0.2rem;
+      }
+      .sub-section{
+        .headlines {
+        font-size: 2rem;
+        font-family: "font3";
+        color: #f4f2ed;
+        text-transform: uppercase;
+        line-height: 2.1rem;
+      }
+      .content {
+        display: flex;
+        flex-direction: column;
+        .content-sub {
+          font-size: 15px;
+          font-family: "font2";
+          font-weight: 600;
+          opacity: 0.7;
+          color: #b3b2ae;
+          padding-top: 12px;
+          line-height: 1.5rem;
+          word-spacing: 0.2rem;
+        }
+      }
+      }
+    }
+  }
+}
+
+.team {
+  width: 100%;
+  @include alignments(flex, center, center, row, 2rem);
+  font-size: 2rem;
+  font-family: "font3";
+  color: #f4f2ed;
+  text-transform: uppercase;
+  line-height: 2.1rem;
+  .jobs {
+    display: none;
+  }
+}
+
+.team-members {
+  @include alignments(flex, center, center, column);
+  width: 100%;
+  gap: 0.8rem;
+  .member {
+    width: 100%;
+    position: relative;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    img {
+      position: relative;
+      top: 0%;
+      left: 0%;
+      @include img-structure(0.6);
+    }
+    .member-content {
+      position: absolute;
+      top: 0%;
+      left: 0%;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      @include alignments(flex, space-between, center, column, 1rem, 1.1rem);
+
+      .social-links {
+        width: 100%;
+        @include alignments(flex, end, center, row, 14px, 1rem);
+        gap: 0.8rem;
+
+        .social-media {
+          width: 2.2rem;
+          height: 2.2rem;
+          border-radius: 50%;
+          background-color: #81818148;
+          backdrop-filter: blur(5px);
+          color: #b3b2ae;
+          border: 1px solid #747474;
+          @include alignments(flex, center, center);
+        }
+      }
+      .member-details {
+        width: 100%;
+        @include alignments(flex, space-between, center, row, 1rem, 1.6rem);
+        background-color: #81818148;
+        backdrop-filter: blur(5px);
+        border-radius: 0.5rem;
+        border: 1px solid #747474;
+
+        .name {
+          font-size: 1.3rem;
+          font-family: "font3";
+          text-transform: uppercase;
+        }
+        .designation {
+          text-transform: uppercase;
+          font-size: 15px;
+        }
+      }
+    }
+  }
+}
+.team-details {
+  width: 100%;
+  @include alignments(flex, center, center, column ,1rem);
+  gap: 0.8rem;
+
+  img {
+    width: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    border-radius: 0.8rem;
+  }
+
+  .details {
+    width: 100%;
+    background-color: #1e1e1e;
+    @include alignments(flex, space-between, start, column, 2rem, 1.8rem);
+    border-radius: 0.8rem;
+    gap: 0.8rem;
+
+    .sub-details{
+      .titles {
+      width: 100%;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: "font4";
+      color: #b3b2ae;
+      opacity: 0.7;
+      text-transform: uppercase;
+      padding-bottom: 0.2rem;
+    }
+    .headlines {
+      font-size: 2rem;
+      font-family: "font3";
+      color: #f4f2ed;
+      text-transform: uppercase;
+      line-height: 2.1rem;
+    }
+    }
+    .jobs {
+      width: 100%;
+      margin-top: 2.8rem;
+      @include alignments(flex, start, center, row);
+      gap: 0.5rem;
+      i {
+        font-size: 1.1rem;
+        color: #b3b2ae;
+        background-color: #292929;
+        font-weight: 300;
+        font-family: "font2";
+        @include alignments(flex, center, center);
+        width: 33px;
+        height: 33px;
+        text-align: center;
+        border-radius: 50%;
+        border: 0.5px solid #3a3a3a;
+      }
+      p {
+        font-size: 14px;
+        opacity: 0.8;
+        padding-left: 0.2rem;
+      }
+    }
+  }
+}
+.contact {
+  width: 100%;
+  border-radius: 0.8rem;
+  background-color: #cebd63;
+  color: #1e1e1e;
+  @include alignments(flex, space-around, start, column, 2rem, 2rem);
+  .title {
+    width: 100%;
+    font-size: 0.9rem;
+    font-weight: 100;
+    font-family: "font4";
+    color: #121212;
+    opacity: 0.7;
+    text-transform: uppercase;
+    padding-bottom: 0.8rem;
+  }
+  .content {
+    font-size: 2.5rem;
+    font-family: "font3";
+    color: #121212;
+    text-transform: uppercase;
+    line-height: 2.4rem;
+  }
+  .GIT {
+    width: 75vw;
+    background-color: #1a1a1a;
+    color: #b3b2ae;
+    @include alignments(flex, center, center, row, 14px, 0.8rem);
+    border-radius: 5px;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    text-transform: uppercase;
+  }
+}
+.company-social-acc {
+  width: 100%;
+  margin-top: 0.8rem;
+  @include alignments(flex, space-between, start, column, 2rem, 2rem);
+  background-color: #1e1e1e;
+  border-radius: 0.8rem;
+  .logo {
+    font-size: 1.2rem;
+    font-family: "font2";
+    color: #b3b2ae;
+    letter-spacing: 1px;
+    font-weight: 300;
+    padding-bottom: 3.5rem;
+    line-height: 1rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+  }
+  .social-acc {
+    width: 100%;
+    @include alignments(flex, space-between, start, column);
+    gap: 1.7rem;
+    margin-bottom: 0.2rem;
+    .sub-acc {
+      @include alignments(flex, center, center);
+      gap: 0.9rem;
+      color: #f4f2ed;
+      font-size: 15px;
+      font-family: "font4";
+      text-transform: uppercase;
+      i {
+        font-size: 1.1rem;
+        color: #b3b2ae;
+      }
+      p {
+        font-weight: 300;
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+.PCU {
+  width: 100%;
+  margin-top: 0.8rem;
+  @include alignments(flex, space-between, start, column, 2rem, 2rem);
+  background-color: #1e1e1e;
+  border-radius: 0.8rem;
+  gap: 3rem;
+
+  .pcu-sub {
+    @include alignments(flex, space-between, start, column);
+    width: 100%;
+    gap: 2rem;
+    .title {
+      text-transform: uppercase;
+      font-family: "font3";
+      font-weight: 300;
+      opacity: 0.8;
+      color: #f3f1ec;
+      letter-spacing: 1px;
+    }
+    .links {
+      @include alignments(flex, space-between, start, column);
+      gap: 0.7rem;
+      color: #b3b2ae;
+      text-transform: uppercase;
+    }
+    .temp {
+      background-color: #cebd63;
+      color: #3a3a3a;
+      font-family: "font4";
+      width: 12.1rem;
+
+      border-radius: 8px;
+      @include alignments(flex, center, center, row, 15px);
+      gap: 0.5rem;
+      p {
+        font-size: 15px;
+        font-weight: 500;
+        opacity: 0.9;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+.copyright {
+  width: 100%;
+  margin-top: 0.8rem;
+  @include alignments(flex, space-between, start, column, 2rem, 4rem);
+  background-color: #1e1e1e;
+  border-radius: 0.8rem;
+  color: #b3b2ae;
+  font-size: 15px;
+  opacity: 0.8;
+
+  .made-by {
+    @include alignments(flex, center, center, row);
+    gap: 7px;
+    width: 100%;
+    i {
+      font-size: 0.6rem;
+    }
+    p {
+      color: #f3f1ec;
+    }
+  }
+  .IP {
+    width: 100%;
+    @include alignments(flex, space-around, center, row);
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 810px) {
+  .hero {
+    .hero-content {
+      gap: 0.8rem;
+      .hero-title {
+        padding-bottom: 4rem;
+      }
+      .hero-subcontent {
+        .hero-headline {
+          font-size: 3rem;
+          line-height: 3rem;
+        }
+        .hero-context {
+          padding-top: 0.9rem;
+          font-size: 1.2rem;
+          font-weight: lighter;
+          width: 83%;
+        }
+        .hero-story-link {
+          padding-top: 0.8rem;
+          padding-bottom: 1rem;
+        }
+      }
+    }
+  }
+  .social {
+    flex-direction: row;
+  }
+
+  .ph-ve {
+    .sub-parts {
+      .context {
+        gap: 1rem;
+        .title {
+          padding-bottom: 4rem;
+        }
+        .sub-section {
+          .headlines {
+          font-size: 2.5rem;
+          line-height: 2.7rem;
+        }
+        .content {
+          flex-direction: row;
+          gap: 2rem;
+          .content-sub {
+            font-size: 1.2rem;
+            line-height: 1.8rem;
+            width: 45%;
+          }
+        }
+        }
+        
+      }
+    }
+  }
+  .team {
+    justify-content: space-between;
+    padding-right: 2rem;
+    padding-left: 2rem;
+    p {
+      font-size: 2.3rem;
+    }
+    .jobs {
+width: auto;
+      display: block;
+      @include alignments(flex, start, center, row);
+      gap: 0.5rem;
+      i {
+        font-size: 1.1rem;
+        color: #b3b2ae;
+        background-color: #292929;
+        font-weight: 300;
+        font-family: "font2";
+        @include alignments(flex, center, center);
+        width: 32px;
+        height: 32px;
+        text-align: center;
+        border-radius: 50%;
+        border: 0.5px solid #3a3a3a;
+      }
+      p {
+        font-size: 14px;
+        font-family: 'font4';
+        opacity: 0.8;
+        padding-left: 0.2rem;
+      }
+    }
+  }
+  .team-members {
+    flex-direction: row;
+    .member {
+      width: 33%;
+      height: 36vh;
+      img {
+        height: 100%;
+      }
+      .member-content {
+        .member-details {
+          align-items: start;
+          flex-direction: column;
+          gap: 0.5rem;
+          .designation {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+  .team-details {
+    .details {
+      gap: 1.5rem;
+      padding-right: 2rem;
+      padding-left: 2rem;
+      padding-top: 2.2rem;
+      padding-bottom: 2.2rem;
+      .sub-details{
+        .headlines {
+        font-size: 2.5rem;
+        line-height: 2.7rem;
+        width: 80%;
+      }
+      }
+    }
+  }
+  .contact {
+    gap: 0.9rem;
+    .content {
+      font-size: 3rem;
+      line-height: 3.2rem;
+    }
+    .GIT {
+      width: 11rem;
+      font-size: 14px;
+      margin-bottom: 0.5rem;;
+    }
+  }
+  .company-social-acc {
+    align-items: center;
+    padding-top: 4rem;
+    padding-bottom: 3.5rem;
+    .logo {
+      padding-bottom: 1.5rem;
+      font-weight: 400;
+
+    }
+    .social-acc {
+      flex-direction: row;
+      justify-content: center;
+      gap: 4rem;
+      opacity: 0.8;
+    }
+  }
+  .PCU {
+    flex-direction: row;
+    padding-right: 3rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    padding-left: 3rem;
+  }
+  .copyright{
+    flex-direction: row;
+    justify-content: space-between;
+    .made-by {
+      width: 40%;
+      justify-content: start;
+    }
+    .IP {
+      width: 40%;
+      padding-top: 0rem;
+    }
+  }
+}
+@media (min-width: 1200px) {
+  body{
+    padding: 1rem;
+  }
+  nav {
+    margin-bottom: 0.5rem;
+    .menu {
+      .list {
+        display: block;
+        @include alignments(flex, center, center, row );
+        gap: 0.5rem;
+        .items {
+          font-size: 14px;
+          font-family: "font4";
+          letter-spacing: 1px;
+          color: #f3f1ec;
+          background-color: #1e1e1e;
+          padding-right: 1.2rem;
+          padding-left: 1.2rem;
+          padding-bottom: 0.9rem;
+          padding-top: 0.9rem;
+          border-radius: 7px;
+
+          text-transform: uppercase;
+          cursor: pointer;
+        }
+      }
+      .hamburger {
+        display: none;
+      }
+    }
+  }
+  .hero {
+    flex-direction: row;
+    align-items: start;
+    height: 85vh;
+    gap: 1rem;
+
+    .hero-img {
+      width: 50%;
+      height: 100%;
+      border-radius: 15px;
+    }
+    .hero-content {
+      width: 50%;
+      padding: 3rem 3.5rem;
+      justify-content: space-between;
+      height: 100%;
+      .hero-subcontent{
+        .hero-headline {
+          font-size: 4rem;
+          line-height: 4.3rem;
+        }
+        .hero-context {
+          font-size: 1.3rem;
+          width:73%;
+        }
+      }
+
+    }
+  }
+  .social {
+    margin-top: 1rem;
+    justify-content: space-around;
+
+    .social-sub{
+      width: 50%;
+      justify-content: space-around;
+      .sub-parts{
+        .values {
+          font-size: 3.5rem;
+        }
+      }
+    }
+  }
+  .ph-ve {
+    gap: 1rem;
+    .sub-parts {
+    flex-direction: row;
+    align-items: start;
+    height: 85vh;
+    gap: 1rem;
+    .hero-img {
+      width: 50%;
+      height: 100%;
+      border-radius: 15px;
+    }
+    .context {
+      width: 50%;
+      height: 100%;
+    padding: 3.5rem;
+      .sub-section{
+        .headlines{
+          width: 75%;
+          font-size: 3rem;
+        }
+        .content{
+          .content-sub{
+            font-size: 1rem;
+            width: 90%;
+          }
+        }
+      }
+    }
+
+  }
+  .philosophy {
+    flex-direction: row-reverse;
+  }
+  }
+  .team {
+    margin-bottom: 1rem;
+    padding: 2.5rem 3rem;
+    p {
+      font-size: 3.5rem;
+    }
+  }
+  .team-members{
+    .member {
+      height: 62vh;
+      .member-content {
+      .member-details{
+        flex-direction: row;
+        padding: 0.9rem 1.5rem;
+        .designation {
+          font-size: 1rem;
+        }
+      }
+    }
+    }
+    
+  }
+  .team-details{
+    flex-direction: row;
+    align-items: start;
+    height: 63vh;
+    gap: 1rem;
+    img {
+      width: 50%;
+      height: 100%;
+      border-radius: 15px;
+    }
+    .details{
+      width: 50%;
+      height: 100%;
+      padding: 3rem 4rem;
+      .sub-details{
+        .headlines{
+        font-size: 3rem;
+        width: 80%;
+        line-height: 3.3rem;
+      }
+      }
+    }
+  }
+  .contact {
+    padding: 3.5rem 4rem;
+    .sub-content {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      .content {
+        font-size: 5rem;
+        width: 60%;
+        line-height: 5.5rem;
+      }
+    }
+    .GIT {
+      height: 3rem;
+      margin-top: 7.5rem;
+    }
+  }
+  .PCU {
+    gap: 5vw;
+    justify-content: start;
+    .pcu-sub {
+      width: 20%;
+    }
+  }
+  .CPC{
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    .company-social-acc{
+      width: 35%;
+      align-items: start;
+      padding: 3.5rem 4rem;
+      margin-top: 1rem;
+      .social-acc{
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+    }
+    .sub-pc{
+      width: 65%;
+      gap: 1rem;
+    }
+    .copyright {
+      .IP{
+        width: 18%;
+      }
+    }
+  }
+}
