@@ -720,6 +720,7 @@ width: auto;
         display: block;
         @include alignments(flex, center, center, row );
         gap: 0.5rem;
+        margin-right: 0.3rem;
         .items {
           font-size: 14px;
           font-family: "font4";
@@ -915,3 +916,4 @@ width: auto;
     }
   }
 }
+

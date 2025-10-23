@@ -834,6 +834,7 @@ nav .menu .hamburger div {
     align-items: center;
     padding: 0px 0px;
     gap: 0.5rem;
+    margin-right: 0.3rem;
   }
   nav .menu .list .items {
     font-size: 14px;
